@@ -1,8 +1,7 @@
 
-***
-this defines how to ensure types are being handled with minimal marshalling
+this shows how to ensure types are being handled with minimal marshalling
 
-* byte[]:
+## * byte[]:
 needs to be pinned in c# before being passed as a pointer
 ```
 [DllImport("native.dll")]
@@ -22,8 +21,7 @@ void CallNative(byte[] buffer)
     }
 }
 ```
-
-[* Bool:](Bool)
+## * bool:
 bools are stored as 1 bytes in both cpp and c#, but because PInvoke is normally used with win32 which expects a BOOL (cpp bool defined by windows, 4 bytes) it needs to be explicitly specified to be 1 byte
 ```
 [MarshalAs(UnmanagedType.U1)]
