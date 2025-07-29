@@ -1,3 +1,5 @@
+
+***
 this defines how to ensure types are being handled with minimal marshalling
 
 * byte[]:
@@ -21,7 +23,7 @@ void CallNative(byte[] buffer)
 }
 ```
 
-* bool:
+[* Bool:](Bool)
 bools are stored as 1 bytes in both cpp and c#, but because PInvoke is normally used with win32 which expects a BOOL (cpp bool defined by windows, 4 bytes) it needs to be explicitly specified to be 1 byte
 ```
 [MarshalAs(UnmanagedType.U1)]
