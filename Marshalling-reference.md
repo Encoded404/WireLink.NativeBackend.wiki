@@ -1,6 +1,16 @@
 
 this shows how to ensure types are being handled with minimal marshalling
 
+## non-marshalling types (cpp type in brackets)
+* byte   (uint8_t)
+* short  (int16_t)
+* int    (int32_t)
+* long   (int64_t)
+these are also supported in their opposite variants (unsigned)
+
+* float/single (float)
+* double       (double)
+
 ## byte[]
 ### C# to cpp
 needs to be pinned in c# before being passed as a pointer
