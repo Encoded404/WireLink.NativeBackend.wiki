@@ -1,7 +1,7 @@
 
 this shows how to ensure types are being handled with minimal marshalling
 
-## non-marshalling types (cpp type in brackets)
+## blittable types (cpp type in brackets)
 all the whole number are also supported in their opposite variants (unsigned/signed)
 
 * byte   (uint8_t)
