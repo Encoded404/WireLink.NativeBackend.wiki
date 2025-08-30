@@ -2,6 +2,8 @@
 this shows how to ensure types are being handled with minimal marshalling
 
 ## blittable types (cpp type in brackets)
+blittable means they wont incur any significant marshalling. you can simply pass these as basic arguments
+
 all the whole number are also supported in their opposite variants (unsigned/signed)
 
 * byte   (uint8_t)
