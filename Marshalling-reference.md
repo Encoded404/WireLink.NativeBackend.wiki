@@ -76,9 +76,6 @@ this is slighly less effecient due to needing to copy the array
 ### C# to cpp
 bools are stored as 1 bytes in both cpp and c#, but because PInvoke is normally used with win32 which expects a BOOL (cpp bool defined by windows, 4 bytes) it needs to be explicitly specified to be 1 byte
 ```
-[MarshalAs(UnmanagedType.U1)]
-bool value
-
 [DllImport("native.dll")]
 static extern void PassBool([MarshalAs(UnmanagedType.U1)] bool value);
 ```
@@ -88,3 +85,5 @@ static extern void PassBool([MarshalAs(UnmanagedType.U1)] bool value);
 [return: MarshalAs(UnmanagedType.U1)]
 static extern bool GetFlagExplicit();
 ```
+## structs
+structs can be transferred with blitting by only using blittable types and writing ``[StructLayout(LayoutKind.Sequential)]`` before the struct
