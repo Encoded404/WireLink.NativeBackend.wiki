@@ -1,27 +1,45 @@
 ## Functions:
 
 ## Types:
+### EndPoint
+cpp definition:
+```
+#pragma pack(push, 1)
+typedef struct EndPoint {
+    uint8_t ip[16]; // IPv6 or IPv4 address
+    uint16_t port;
+} EndPoint;
+```
+c# example definition:
+```
+[StructLayout(LayoutKind.Sequential, Pack = 1)]
+public struct Endpoint
+{
+    [MarshalAs(UnmanagedType.ByValArray, SizeConst = 16)]
+    public byte[] ip; // a byte array describing either the Ipv6 or Ipv4 address of the remote endpoint 
+    public ushort port;
+}
+```
 ### DataPacket
 cpp definition:
 ```
+#pragma pack(push, 1)
 typedef struct DataPacket {
-    // ip and port of the sender
-    uint8_t sender_addr_data[28]; // has the capacity to contain both sockaddr_in (for ipv4) and sockaddr_in6 (for ipv6)
+    // ip and port of the sender/receiver
+    EndPoint RemoteEndpoint;
     
-    int size;
+    uint32_t size;
     uint8_t* data;
 } DataPacket;
 ```
 example c# definition
 ```
-[StructLayout(LayoutKind.Sequential)]
+[StructLayout(LayoutKind.Sequential, Pack = 1)]
 public struct DataPacket
 {
-    [MarshalAs(UnmanagedType.ByValArray, SizeConst = 28)]
-    public byte[] sender_addr_data; // a byte array describing info about the sender. again just a sockaddr_in or sockaddr_in6
+    public Endpoint RemoteEndpoint; // a byte array describing info about the sender. again just a sockaddr_in or sockaddr_in6
 
-    public int size;        // This contains the packet data length
+    public uint size;        // This contains the packet data length
     public IntPtr data;     // Pointer to the actual packet data
 }
 ```
-for further information regarding sockaddr_in and sockaddr_in6 look at [this limux man page](https://man7.org/linux/man-pages/man3/sockaddr.3type.html#SYNOPSIS)
